@@ -27,7 +27,7 @@ describe("QSP lockup tokens", () => {
     expect(COLORS.gold[300]).toBe("#b08010");
     expect(COLORS.red.DEFAULT).toBe("#e02020");
     expect(COLORS.green.DEFAULT).toBe("#009040");
-    expect(COLORS.paper.DEFAULT).toBe("#f2efe6");
+    expect(COLORS.paper.DEFAULT).toBe("#ffffff");
     expect(COLORS.plate.DEFAULT).toBe("#ffffff");
   });
 
