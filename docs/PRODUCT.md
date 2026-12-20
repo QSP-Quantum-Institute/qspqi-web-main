@@ -9,7 +9,7 @@ Visitantes que quieren conocer el instituto y entrar a la calculadora.
 ## Superficies
 
 - Landing: origen, enfoque, cómo empezar HIOXX.
-- `/hioxx`: iframe pantalla bajo la nav (`VITE_HIOXX_URL`).
+- `/hioxx`: iframe a pantalla bajo la nav (`VITE_HIOXX_URL`). El portal firma un JWT corto y lo envía al iframe por `postMessage`.
 
 ## Fuera de esta ola de docs
 
