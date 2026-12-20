@@ -5,7 +5,7 @@ import { NavigationBar } from "./NavigationBar";
 
 const pageTitles: Record<string, string> = {
   [AppRoutes.HOME]: "QSP Quantum Institute",
-  [AppRoutes.HIOXX]: "HIOXX | QSP Quantum Institute",
+  [AppRoutes.HIOXX]: "HIOXX · QSP Quantum Institute",
 };
 
 export function AppLayout() {
@@ -17,7 +17,7 @@ export function AppLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-dvh bg-dark text-paper">
       <NavigationBar />
       <div className="h-16" />
       <main id="contenido">

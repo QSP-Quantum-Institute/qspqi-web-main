@@ -6,6 +6,10 @@ export default {
   theme: {
     extend: {
       colors: COLORS,
+      fontFamily: {
+        sans: ['"Source Sans 3"', "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Bebas", "Impact", "sans-serif"],
+      },
     },
   },
   plugins: [],

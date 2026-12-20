@@ -7,9 +7,8 @@ import {
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-white text-dark">
+    <div className="min-h-dvh bg-dark text-paper">
       <HeroSection
-        title="QSP Quantum Institute"
         subtitle="Cálculo e interpretación para personas, marcas y procesos de coaching."
         ctaHref={AppRoutes.HIOXX}
         ctaLabel="Abrir HIOXX"
