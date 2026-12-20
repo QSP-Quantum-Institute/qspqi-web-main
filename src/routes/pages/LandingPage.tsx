@@ -1,25 +1,26 @@
+import { AppRoutes } from "../../common/enums";
 import {
   HeroSection,
   AboutSection,
   ServicesSection,
-  ContactSection,
 } from "../../components/sections";
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white text-dark">
       <HeroSection
-        description="Advancing quantum computing research and innovation for a better tomorrow"
+        title="QSP Quantum Institute"
+        subtitle="Cálculo e interpretación para personas, marcas y procesos de coaching."
+        ctaHref={AppRoutes.HIOXX}
+        ctaLabel="Abrir HIOXX"
       />
       <AboutSection
         content={[
-          "We are at the forefront of quantum computing research and innovation, dedicated to pushing the boundaries of what's possible in the quantum realm.",
-          "Our mission is to advance the field of quantum science and make cutting-edge quantum technologies accessible to researchers, businesses, and enthusiasts worldwide.",
-          "Through our comprehensive programs, state-of-the-art facilities, and expert team, we're shaping the future of quantum computing.",
+          "El instituto trabaja con sistemas de cálculo (pitagórico y otros en desarrollo) aplicados a nombres, fechas y perfiles.",
+          "HIOXX es la calculadora web: capturas los datos, eliges el tipo de cálculo y ves la estructura vibracional.",
         ]}
       />
       <ServicesSection />
-      <ContactSection />
     </div>
   );
 }
