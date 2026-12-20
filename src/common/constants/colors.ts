@@ -1,6 +1,16 @@
 /**
  * Paleta QSP Quantum Institute, muestreada del lockup color
  * (`src/assets/logos/qsp-color.png`). Duplicada a propósito respecto a HIOXX.
+ *
+ * Roles in the shipped paper UI (see docs/DESIGN.md):
+ * - paper: page, header, iframe, and loader ground
+ * - ink: body, chrome word `QSP`, CTA label
+ * - gold: metal — capsule fill, hairline, focus (not 16px text on paper)
+ * - gold.300: bronze hover on the capsule
+ * - dark: ink-adjacent only; never a page fill
+ * - red: lockup bar; 2px kicker punctuation
+ * - green: outer ring of the mark only; not UI chrome
+ * lightBlue is not a brand wash.
  */
 export const COLORS = {
   dark: {
