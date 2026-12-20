@@ -3,6 +3,11 @@ import { AppLayout } from "../components/layout/AppLayout";
 import { LandingPage } from "./pages/LandingPage";
 import { HioxxViewPage } from "./pages/HioxxViewPage";
 
+function routerBasename(): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return base.length > 0 ? base : "/";
+}
+
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -18,4 +23,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+], { basename: routerBasename() });

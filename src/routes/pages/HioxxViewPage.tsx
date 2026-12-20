@@ -1,10 +1,74 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getPortalIframeConfig, originFromUrl } from "../../iframe/config";
+import { mintHioxxJwt } from "../../iframe/jwt";
+import { HIOXX_IFRAME_READY, HIOXX_IFRAME_TOKEN } from "../../iframe/protocol";
 
-const HIOXX_URL = import.meta.env.VITE_HIOXX_URL as string | undefined;
+const TOKEN_REFRESH_MS = 120_000;
 
 export function HioxxViewPage() {
-  const [isLoading, setIsLoading] = useState(Boolean(HIOXX_URL));
-  const [hasError, setHasError] = useState(!HIOXX_URL);
+  const { hioxxUrl, secret } = getPortalIframeConfig();
+  const iframeOrigin = originFromUrl(hioxxUrl);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [isLoading, setIsLoading] = useState(Boolean(hioxxUrl));
+  const [hasError, setHasError] = useState(!hioxxUrl || !secret || !iframeOrigin);
+
+  const postToken = useCallback(async () => {
+    const frame = iframeRef.current?.contentWindow;
+    if (!frame || !iframeOrigin || !secret) {
+      return;
+    }
+    const token = await mintHioxxJwt({
+      secret,
+      parentOrigin: window.location.origin,
+    });
+    frame.postMessage({ type: HIOXX_IFRAME_TOKEN, token }, iframeOrigin);
+  }, [iframeOrigin, secret]);
+
+  useEffect(() => {
+    if (!iframeOrigin) {
+      return;
+    }
+
+    function onMessage(event: MessageEvent): void {
+      if (event.origin !== iframeOrigin) {
+        return;
+      }
+      if (
+        typeof event.data !== "object" ||
+        event.data === null ||
+        event.data.type !== HIOXX_IFRAME_READY
+      ) {
+        return;
+      }
+      void postToken();
+    }
+
+    window.addEventListener("message", onMessage);
+    const refresh = window.setInterval(() => {
+      void postToken();
+    }, TOKEN_REFRESH_MS);
+
+    const loadFallback = window.setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    return () => {
+      window.removeEventListener("message", onMessage);
+      window.clearInterval(refresh);
+      window.clearTimeout(loadFallback);
+    };
+  }, [iframeOrigin, postToken]);
+
+  const handleLoad = () => {
+    setIsLoading(false);
+    setHasError(false);
+    void postToken();
+  };
+
+  const handleError = () => {
+    setIsLoading(false);
+    setHasError(true);
+  };
 
   return (
     <div className="relative w-full" style={{ height: "calc(100vh - 4rem)" }}>
@@ -21,19 +85,17 @@ export function HioxxViewPage() {
               Error al cargar HIOXX. Por favor, verifica que el servicio esté
               ejecutándose.
             </p>
-            <p className="text-sm text-gray-500">URL: {HIOXX_URL ?? "no configurada"}</p>
+            <p className="text-sm text-gray-500">URL: {hioxxUrl || "no configurada"}</p>
           </div>
         </div>
       ) : (
         <iframe
-          src={HIOXX_URL}
+          ref={iframeRef}
+          src={hioxxUrl}
           className="h-full w-full border-0"
           title="Calculadora HIOXX"
-          onLoad={() => setIsLoading(false)}
-          onError={() => {
-            setIsLoading(false);
-            setHasError(true);
-          }}
+          onLoad={handleLoad}
+          onError={handleError}
           allow="fullscreen"
         />
       )}
