@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { AppRoutes } from "../../common/enums";
-import type { SectionProps } from "../../common/types/sections";
 
 interface ServiceCard {
   id: string;
@@ -28,24 +27,13 @@ const instituteServices: ServiceCard[] = [
   },
 ];
 
-interface ServicesSectionProps extends SectionProps {
-  services?: ServiceCard[];
-}
-
-export function ServicesSection({
-  id = "services",
-  className = "",
-  services = instituteServices,
-}: ServicesSectionProps) {
+export function ServicesSection() {
   return (
-    <section
-      id={id}
-      aria-label="Cálculos"
-      className={`border-t border-gold/20 bg-white ${className}`}
-    >
+    <section className="border-t border-gold/20 bg-white">
       <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
+        <h2 className="visually-hidden">Cálculos</h2>
         <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
-          {services.map((service) => (
+          {instituteServices.map((service) => (
             <li key={service.id}>
               <ServiceEntry service={service} />
             </li>
@@ -59,9 +47,9 @@ export function ServicesSection({
 function ServiceEntry({ service }: { service: ServiceCard }) {
   const body = (
     <>
-      <h2 className="display-font text-xl leading-snug text-dark md:min-h-[3.25rem] md:text-2xl">
+      <h3 className="display-font text-xl leading-snug text-dark md:min-h-[3.25rem] md:text-2xl">
         {service.title}
-      </h2>
+      </h3>
       <p className="mt-auto pt-2 text-sm tracking-wide text-dark/70">
         {service.status}
       </p>
@@ -69,7 +57,7 @@ function ServiceEntry({ service }: { service: ServiceCard }) {
   );
 
   const frame =
-    "flex h-full min-h-11 flex-col border px-5 py-6 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+    "flex h-full min-h-12 flex-col border px-5 py-6 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
   if (service.href) {
     return (
@@ -82,7 +70,5 @@ function ServiceEntry({ service }: { service: ServiceCard }) {
     );
   }
 
-  return (
-    <div className={`${frame} border-dark/15 text-dark/70`}>{body}</div>
-  );
+  return <div className={`${frame} border-dark/15 text-dark/70`}>{body}</div>;
 }

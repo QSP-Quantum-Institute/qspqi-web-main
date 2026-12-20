@@ -3,14 +3,12 @@
 @tailwind utilities;
 
 :root {
-  /* Dark Blue/Black palette */
   --color-dark: #0a0e1a;
   --color-dark-50: #1a1f2e;
   --color-dark-100: #2a2f3e;
   --color-dark-200: #3a3f4e;
   --color-dark-300: #4a4f5e;
 
-  /* Gold/Bronze palette */
   --color-gold: #d4af37;
   --color-gold-50: #f4e8c1;
   --color-gold-100: #e8d5a3;
@@ -18,7 +16,6 @@
   --color-gold-300: #b8941f;
   --color-gold-400: #9a7a15;
 
-  /* Red palette */
   --color-red: #c41e3a;
   --color-red-50: #f5c2c9;
   --color-red-100: #e88a96;
@@ -26,7 +23,6 @@
   --color-red-300: #a01a2f;
   --color-red-400: #7c1424;
 
-  /* Green palette */
   --color-green: #2d5016;
   --color-green-50: #a8d18a;
   --color-green-100: #7fb85a;
@@ -34,7 +30,6 @@
   --color-green-300: #1f3610;
   --color-green-400: #15200a;
 
-  /* Light Blue palette */
   --color-light-blue: #4a9eff;
   --color-light-blue-50: #e6f2ff;
   --color-light-blue-100: #b3d9ff;
@@ -67,8 +62,39 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 .display-font {
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 400;
   letter-spacing: 0.06em;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus,
+.skip-link:active {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  background: #ffffff;
+  color: var(--color-dark);
+  border: 1px solid var(--color-gold);
+  padding: 0.75rem 1rem;
+  min-height: 3rem;
 }
