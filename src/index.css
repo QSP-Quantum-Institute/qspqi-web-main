@@ -41,9 +41,10 @@
 
   --color-paper: #f2efe6;
 
-  --radius-plate: 1.5rem;
-  --radius-control: 0.75rem;
-  --radius-cta: 999px;
+  /* Radius from the Q torus, not Tailwind rounded-md. */
+  --radius-plate: 1.5rem; /* featured calculation plate */
+  --radius-control: 0.75rem; /* inputs; unused on this landing */
+  --radius-cta: 999px; /* primary actions only */
 
   color-scheme: light;
   caret-color: var(--color-ink);

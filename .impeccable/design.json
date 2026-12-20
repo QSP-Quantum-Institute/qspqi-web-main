@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T18:30:00-05:00",
+  "title": "Design System: QSP Quantum Institute Portal",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Stationery Paper",
+        "canonical": "#f2efe6",
+        "tonalRamp": ["#2a271c", "#4a4538", "#6e6756", "#948c78", "#b8b09a", "#d4cfc0", "#e8e4d8", "#f2efe6"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#182038",
+        "tonalRamp": ["#0a0e1a", "#12182c", "#182038", "#2a2f3e", "#3a3f4e", "#4a4f5e", "#8a8e9a", "#d4d5db"]
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Ink-adjacent Dark",
+        "canonical": "#0a0e1a",
+        "tonalRamp": ["#0a0e1a", "#12182c", "#1a1f2e", "#2a2f3e", "#3a3f4e", "#4a4f5e", "#6a7080", "#c8cad1"]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Lockup Gold",
+        "canonical": "#d4b924",
+        "tonalRamp": ["#4a3608", "#5c4208", "#8a640c", "#b08010", "#d4b924", "#e8c860", "#f0d878", "#f8efc0"]
+      },
+      "gold-300": {
+        "role": "primary",
+        "displayName": "Bronze",
+        "canonical": "#b08010",
+        "tonalRamp": ["#4a3608", "#5c4208", "#8a640c", "#b08010", "#d4b924", "#e8c860", "#f0d878", "#f8efc0"]
+      },
+      "red": {
+        "role": "neutral",
+        "displayName": "Lockup Red",
+        "canonical": "#e02020",
+        "tonalRamp": ["#5c0c0c", "#8c1212", "#b81818", "#e02020", "#ee7a80", "#f5c2c9", "#f8dce0", "#fceff1"]
+      },
+      "green": {
+        "role": "neutral",
+        "displayName": "Lockup Green",
+        "canonical": "#009040",
+        "tonalRamp": ["#003014", "#004820", "#006b30", "#009040", "#3fb06c", "#8ad4a8", "#c5e8d2", "#e7f6ed"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Bebas kickers (El instituto, Cálculos) and chrome QSP. Short caps only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Featured Pitagórico plate title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Hero offer line in Source Sans 3."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "About paragraphs. Measure ~40rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav Inicio and UI labels. CTA uses the same size at weight 600."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "color-shift",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover on the gold capsule, Inicio underline, and featured-plate hairline. Color only; no translate."
+      },
+      {
+        "name": "scroll",
+        "value": "smooth (auto when prefers-reduced-motion: reduce)",
+        "purpose": "Document scrolling. No particles or entrance motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold metal capsule with an ink label. Used for Abrir HIOXX.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Abrir HIOXX</button>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; border: none; border-radius: 999px; background: var(--color-gold, #d4b924); color: var(--color-ink, #182038); padding: 0 2rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: var(--color-gold-300, #b08010); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Paper 4rem bar. Color Q torus + ink Bebas QSP. Inicio with a gold underline when current.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><span class=\"ds-nav-torus\" aria-hidden=\"true\"></span><span class=\"ds-nav-word\">QSP</span></a><a class=\"ds-nav-item ds-nav-item-current\" href=\"#\">Inicio</a></header>",
+      "css": ".ds-nav { display: flex; height: 4rem; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0 1.5rem; background: var(--color-paper, #f2efe6); border-bottom: 1px solid color-mix(in srgb, var(--color-gold, #d4b924) 20%, transparent); color: var(--color-ink, #182038); } .ds-nav-brand { display: inline-flex; min-width: 0; align-items: center; gap: 0.5rem; text-decoration: none; color: inherit; } .ds-nav-torus { width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--color-gold, #d4b924); background: var(--color-paper, #f2efe6); } .ds-nav-word { font-family: Bebas, Impact, sans-serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; color: var(--color-ink, #182038); } .ds-nav-item { display: inline-flex; min-height: 3rem; align-items: center; padding: 0 0.25rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; color: var(--color-ink, #182038); text-decoration: none; border-bottom: 2px solid transparent; } .ds-nav-item-current, .ds-nav-item:hover { border-bottom-color: var(--color-gold, #d4b924); } .ds-nav-brand:focus-visible, .ds-nav-item:focus-visible { outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; }"
+    },
+    {
+      "name": "Featured Pitagórico Plate",
+      "kind": "card",
+      "refersTo": "featured-plate",
+      "description": "The only live calculation. Round plate, gold hairline, whole surface is a link.",
+      "html": "<a class=\"ds-plate\" href=\"#\"><span class=\"ds-plate-title\">Cálculo Pitagórico</span><span class=\"ds-plate-status\">disponible</span></a>",
+      "css": ".ds-plate { display: block; border-radius: 1.5rem; border: 1px solid color-mix(in srgb, var(--color-gold, #d4b924) 20%, transparent); background: var(--color-paper, #f2efe6); padding: 2.5rem 2rem; text-decoration: none; color: var(--color-ink, #182038); transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-plate:hover { border-color: var(--color-gold, #d4b924); } .ds-plate:focus-visible { outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; } .ds-plate-title { display: block; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; line-height: 1.375; } .ds-plate-status { display: block; margin-top: 0.75rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.025em; color: color-mix(in srgb, var(--color-ink, #182038) 80%, transparent); }"
+    },
+    {
+      "name": "Forthcoming Row",
+      "kind": "custom",
+      "refersTo": "forthcoming-row",
+      "description": "Muted non-clickable cálculo row. Not a matching card.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-row-title\">Estudio Cuántico</span><span class=\"ds-row-status\">próximamente</span></div>",
+      "css": ".ds-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-ink, #182038) 10%, transparent); color: color-mix(in srgb, var(--color-ink, #182038) 80%, transparent); font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; } .ds-row-title { font-size: 1rem; font-weight: 500; } .ds-row-status { flex-shrink: 0; font-size: 0.875rem; letter-spacing: 0.025em; }"
+    },
+    {
+      "name": "Section Kicker",
+      "kind": "custom",
+      "refersTo": "section-kicker",
+      "description": "Visible Bebas heading with 2px red punctuation. Not a visually-hidden h2.",
+      "html": "<h2 class=\"ds-kicker\">El instituto</h2>",
+      "css": ".ds-kicker { margin: 0; border-left: 2px solid var(--color-red, #e02020); padding-left: 1rem; font-family: Bebas, Impact, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; color: var(--color-ink, #182038); }"
+    },
+    {
+      "name": "Skip Link (focus)",
+      "kind": "custom",
+      "refersTo": "skip-link-focus",
+      "description": "Paper fill, ink type, gold hairline and 2px offset ring. Sits below the 4rem bar.",
+      "html": "<a class=\"ds-skip\" href=\"#contenido\">Saltar al contenido</a>",
+      "css": ".ds-skip { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.75rem 1rem; background: var(--color-paper, #f2efe6); color: var(--color-ink, #182038); border: 1px solid var(--color-gold, #d4b924); outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-paper, #f2efe6), 0 0 0 4px var(--color-gold, #d4b924); font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; text-decoration: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Coaching Desk",
+    "overview": "This portal is daylight stationery, not a night institute. The visitor scene is a coaching desk: cream paper, ink writing, and the real QSP color lockup sitting on the sheet as an object. Gold is metal on that paper — a capsule, a hairline, a focus ring — not a sky and not a wash.\n\nIdentity lives in structure. The color PNG is the H1. Desktop hero splits: lockup left, offer and capsule CTA right, vertically centered to the mark. Cálculo Pitagórico is the only live module, so it gets a round plate; Estudio Cuántico and Hebreo y Caldeo recede as quiet forthcoming rows. Nested surfaces stay paper with a gold hairline, never glass and never a 135° white–gold–blue gradient.\n\nThis file records the shipped paper UI on main (PR #7). Dark-institute Wave 1 chrome (white Q on ink, gold Inicio pill, full-dark shell) is anti-reference. Cormorant Garamond and DM Sans are not current faces.",
+    "keyCharacteristics": [
+      "Page, header, and iframe shell sit on paper; type and the chrome word QSP sit in ink.",
+      "Gold is metal: primary capsule, gold/20 hairlines, 2px gold focus. Not 16px gold text on cream.",
+      "The color lockup (qsp-color.png) is the hero object. Cream shows through the flower-of-life. Do not restype “QSP Quantum Institute” at hero scale.",
+      "Split hero on desktop; lockup → offer → CTA on small screens. Not a centered void.",
+      "Pitagórico is a featured --radius-plate well. Other cálculos are muted rows, not a three-card grid.",
+      "Bebas for short caps (chrome QSP, section kickers). Source Sans 3 for UI and body (400 / 500 / 600).",
+      "Radius comes from the Q torus: plate 1.5rem, control 0.75rem, CTA pill. Not 4px SaaS corners."
+    ],
+    "rules": [
+      {
+        "name": "The Paper Ground Rule",
+        "body": "Paper is the page. Ink is the type. Inverting that pairing (ink field, white Q, gold wash) is the discarded institute shell.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold-as-Metal Rule",
+        "body": "Gold fills a capsule or draws a hairline. It does not color 16px nav or body text on cream (that pairing is ~2:1). Ink on gold is the readable metal stack; tests require ≥4.5:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lockup-as-Object Rule",
+        "body": "The color PNG is the name. Do not restype the institute at hero scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Short-Bebas Rule",
+        "body": "Bebas is for kickers, chrome QSP, and other short caps. Never a wrapping paragraph.",
+        "section": "typography"
+      },
+      {
+        "name": "The Split-Not-Void Rule",
+        "body": "Desktop hero is lockup then offer, vertically centered. A centered stack on an empty field — dark or paper — is the layout Santiago rejected.",
+        "section": "layout"
+      },
+      {
+        "name": "The Unequal Cálculos Rule",
+        "body": "Pitagórico is the featured plate. Forthcoming types are compact muted rows. Never three equal cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper-on-Paper Rule",
+        "body": "Nested surfaces are the same cream plus hairline and --radius-plate. Do not invent a second cream, a glass stack, or a sky wash.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Torus Radius Rule",
+        "body": "If a surface is a featured well, it is --radius-plate. If it is the primary action, it is --radius-cta. Everything else stays sharp or uses the control token — never 4px “SaaS card” corners, never a pill on every nav item.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep paper as the page, header, loader, and iframe ground.",
+      "Do use the color lockup as the hero object and a torus crop + ink Bebas QSP in chrome.",
+      "Do split the desktop hero (lockup left, offer + capsule right) and stack lockup → offer → CTA on small screens.",
+      "Do feature Pitagórico as a --radius-plate well with gold hairline; keep other cálculos as muted forthcoming rows.",
+      "Do set kickers in Bebas with a 2px red rule on the left.",
+      "Do put ink labels on gold capsules; use gold for hairlines and focus, not for 16px text on cream.",
+      "Do keep Source Sans 3 + self-hosted Bebas. Keep Inicio-only nav and skip-link geometry (top: 4.5rem)."
+    ],
+    "donts": [
+      "Don't ship a full-dark institute shell, qsp-white on paper, or the color lockup composited on ink as a “brand fix.”",
+      "Don't use Cormorant Garamond, DM Sans, Inter, Plus Jakarta, Outfit, Space Grotesk, or Instrument Sans.",
+      "Don't restore lightBlue as a brand wash or linear-gradient(135deg, white, gold, lightBlue).",
+      "Don't center an empty hero with a typeset institute name.",
+      "Don't lay out three equal calculation cards or a gold Inicio pill.",
+      "Don't put HIOXX as a peer house mark in the nav or invent an HIOXX logotype.",
+      "Don't use glass (bg-white/60 backdrop-blur), particles, Renderforest Q video, or 4px SaaS-card corners.",
+      "Don't add founder portraits, fake contact, or invented HIOXX results as marketing."
+    ]
+  }
+}
