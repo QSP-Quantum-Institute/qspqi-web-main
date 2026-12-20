@@ -14,19 +14,21 @@ export function HeroSection({
 }: HeroSectionProps) {
   return (
     <section>
-      <div className="mx-auto max-w-3xl px-6 py-16 text-center md:py-24">
+      <div className="mx-auto grid max-w-[72rem] items-center gap-10 px-6 py-16 md:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] md:gap-16 md:px-12 md:py-24">
         <h1>
           <QspLockup variant="hero" />
         </h1>
-        <p className="mx-auto mt-8 max-w-[40rem] text-lg leading-relaxed text-paper md:text-xl">
-          {subtitle}
-        </p>
-        <Link
-          to={ctaHref}
-          className="mt-10 inline-flex min-h-12 items-center justify-center border border-gold px-8 text-sm font-medium tracking-wide text-paper transition-colors hover:bg-gold/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-        >
-          {ctaLabel}
-        </Link>
+        <div className="flex flex-col items-start">
+          <p className="max-w-[40rem] text-lg leading-relaxed text-ink md:text-xl">
+            {subtitle}
+          </p>
+          <Link
+            to={ctaHref}
+            className="mt-10 inline-flex min-h-12 items-center justify-center rounded-cta bg-gold px-8 text-base font-semibold text-ink transition-colors hover:bg-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            {ctaLabel}
+          </Link>
+        </div>
       </div>
     </section>
   );
