@@ -3,6 +3,7 @@ name: QSP Quantum Institute Portal
 description: Institute landing on cream stationery paper; HIOXX opens in an iframe.
 colors:
   paper: "#f2efe6"
+  plate: "#ffffff"
   ink: "#182038"
   dark: "#0a0e1a"
   gold: "#d4b924"
@@ -64,7 +65,7 @@ components:
     padding: "0 2rem"
     height: "3rem"
   featured-plate:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.plate}"
     textColor: "{colors.ink}"
     rounded: "{rounded.plate}"
     padding: "2.5rem 2rem"
@@ -85,16 +86,16 @@ components:
 
 **Creative North Star: "The Coaching Desk"**
 
-This portal is daylight stationery, not a night institute. The visitor scene is a coaching desk: cream paper, ink writing, and the real QSP color lockup sitting on the sheet as an object. Gold is metal on that paper — a capsule, a hairline, a focus ring — not a sky and not a wash.
+This portal is daylight stationery, not a night institute. The visitor scene is a coaching desk: cream paper, ink writing, and the real QSP color lockup sitting on the sheet as an object. Gold is scarce metal on that paper — the `Abrir HIOXX` capsule, 1px hairlines, a focus ring — not a sky, not a wash, and not a second fill on every surface.
 
-Identity lives in structure. The color PNG is the H1. Desktop hero splits: lockup left, offer and capsule CTA right, vertically centered to the mark. Cálculo Pitagórico is the only live module, so it gets a round plate; Estudio Cuántico and Hebreo y Caldeo recede as quiet forthcoming rows. Nested surfaces stay paper with a gold hairline, never glass and never a 135° white–gold–blue gradient.
+Identity lives in structure. The color PNG is the H1. Desktop hero splits: lockup left, offer and capsule CTA right, vertically centered to the mark. Cálculo Pitagórico is the only live module, so it gets a round **white** plate; Estudio Cuántico and Hebreo y Caldeo recede as quiet forthcoming rows. Nested plates are white (or lighter cream) with a gold hairline, never gold-filled, never glass, and never a 135° white–gold–blue gradient.
 
-This file records the **shipped paper UI** on `main` (PR #7). Dark-institute Wave 1 chrome (white Q on ink, gold Inicio pill, full-dark shell) is anti-reference. Cormorant Garamond and DM Sans are not current faces.
+This file records the **shipped paper UI** on `main` (paper-layout plus the less-gold contrast pass). Dark-institute Wave 1 chrome (white Q on ink, gold Inicio pill, full-dark shell) is anti-reference. Cormorant Garamond and DM Sans are not current faces.
 
 **Key Characteristics:**
 
-- Page, header, and iframe shell sit on paper; type and the chrome word `QSP` sit in ink.
-- Gold is metal: primary capsule, `gold/20` hairlines, 2px gold focus. Not 16px gold text on cream.
+- Page, header, and iframe shell sit on paper; nested plates sit on white; type and the chrome word `QSP` sit in ink.
+- Gold is scarce metal: primary capsule fill, 1px `gold/20` hairlines, 2px gold focus. Not plate fills, not 16px gold text on cream, not a 2px Inicio bar.
 - The color lockup (`qsp-color.png`) is the hero object. Cream shows through the flower-of-life. Do not restype “QSP Quantum Institute” at hero scale.
 - Split hero on desktop; lockup → offer → CTA on small screens. Not a centered void.
 - Pitagórico is a featured `--radius-plate` well. Other cálculos are muted rows, not a three-card grid.
@@ -107,11 +108,12 @@ Restrained: neutrals are paper and ink. One metal accent. Red and green belong t
 
 ### Primary
 
-- **Lockup Gold** (`#d4b924`): Metal sitting on paper. Fills `Abrir HIOXX`, paints 1px hairlines at `gold/20`, and draws the 2px offset focus ring. Hover on the capsule darkens to bronze (`#b08010`). Never body text at 16px on cream.
+- **Lockup Gold** (`#d4b924`): Scarce metal. Fills only `Abrir HIOXX`, paints 1px hairlines at `gold/20`, and draws the 2px offset focus ring. Hover on the capsule darkens to bronze (`#b08010`). Never a plate fill, never body text at 16px on cream.
 
 ### Neutral
 
 - **Stationery Paper** (`#f2efe6`): Page ground, header bar, skip-link fill, `/hioxx` loader, iframe element. The lockup is transparent; this cream is what shows through the geometry.
+- **Plate White** (`#ffffff`): Nested wells — the featured Pitagórico plate. Lighter than the page so the UI is not one yellow field. Reading on the plate is ink.
 - **Ink** (`#182038`): Body, offer line, chrome word `QSP`, Inicio, plate titles, CTA label. The reading color.
 - **Ink-adjacent Dark** (`#0a0e1a`): Sampled from the lockup. Not a page fill. Keep it in the token file as a neighbor of ink; do not resurrect the full-dark shell.
 
@@ -122,7 +124,7 @@ Restrained: neutrals are paper and ink. One metal accent. Red and green belong t
 
 **The Paper Ground Rule.** Paper is the page. Ink is the type. Inverting that pairing (ink field, white Q, gold wash) is the discarded institute shell.
 
-**The Gold-as-Metal Rule.** Gold fills a capsule or draws a hairline. It does not color 16px nav or body text on cream (that pairing is ~2:1). Ink on gold is the readable metal stack; tests require ≥4.5:1.
+**The Gold-as-Metal Rule.** Gold fills the primary capsule or draws a 1px hairline or focus ring. It does not fill plates, color 16px nav, or color body text on cream (that pairing is ~2:1). Ink on gold is the readable metal stack; tests require ≥4.5:1.
 
 ## Typography
 
@@ -165,15 +167,15 @@ At ~390px the chrome torus is 32px (`h-8`) so lockup and `Inicio` do not overlap
 
 ## Elevation & Depth
 
-Flat paper. Depth is a hairline and a radius, not a drop shadow and not glass.
+Flat paper. Depth is a white plate, a hairline, and a radius — not a drop shadow and not glass.
 
-Plates and the header use `1px` gold at 20% (`border-gold/20`). Forthcoming rows use `1px` ink at 10%. Kickers add a 2px red rule on the left. Hover on the featured plate raises the hairline from gold/20 to solid gold — a metal edge, not a lift.
+The featured plate fills white (`#ffffff`) and uses `1px` gold at 20% (`border-gold/20`). The header and section rules use the same 1px gold/20 hairline. Forthcoming rows use `1px` ink at 10%. Kickers add a 2px red rule on the left. Hover on the featured plate raises the hairline from gold/20 to solid gold — a metal edge, not a lift and not a gold fill.
 
 The skip-link, when focused, uses a gold 2px ring with a paper spacer (`box-shadow: 0 0 0 2px paper, 0 0 0 4px gold`) plus a matching outline. That is a focus state, not elevation.
 
 No `backdrop-blur`. No `bg-white/60`. No `linear-gradient(135deg, …)`.
 
-**The Paper-on-Paper Rule.** Nested surfaces are the same cream plus hairline and `--radius-plate`. Do not invent a second cream, a glass stack, or a sky wash.
+**The White-Plate Rule.** Nested wells are white (or lighter cream) plus a 1px gold hairline and `--radius-plate`. Paper stays the page. Do not fill those wells with gold, do not use `bg-white/60 backdrop-blur` glass, and do not restore a sky wash.
 
 ## Shapes
 
@@ -183,7 +185,7 @@ Corners come from the Q torus, not from Tailwind `rounded-md`.
 - **Control** (0.75rem / 12px): Token for inputs and compact rows. Defined in `:root` and Tailwind; the portal landing has no form controls yet.
 - **CTA** (999px): Primary actions only (`Abrir HIOXX`). Do not pill `Inicio` or forthcoming rows.
 
-Hairlines are 1px. The red kicker rule is 2px, not a thick brand stripe. The current nav item is a 2px gold underline, flush to the 4rem bar — not a gold chip.
+Hairlines are 1px. The red kicker rule is 2px, not a thick brand stripe. The current nav item is a 1px gold hairline, flush to the 4rem bar — not a 2px gold bar and not a gold chip.
 
 Favicon is the color Q torus on transparent ground, not a gold square, not `vite.svg`, not `qsp-white`.
 
@@ -201,7 +203,7 @@ Favicon is the color Q torus on transparent ground, not a gold square, not `vite
 
 ### Cards / Containers
 
-- **Featured plate:** `--radius-plate`, paper fill, 1px gold/20, padding 2.5rem 2rem. Whole plate is a link. Title is headline; status is 14px ink/80. Hover: hairline gold. Focus: gold 2px offset ring.
+- **Featured plate:** `--radius-plate`, white fill, 1px gold/20, padding 2.5rem 2rem, ink type. Whole plate is a link. Title is headline; status is 14px ink/80. Hover: hairline gold. Focus: gold 2px offset ring.
 - **Forthcoming row:** No radius, no fill. 1px ink/10 bottom rule, vertical padding 0.75rem. Title 16px / 18px at `md`, medium; status 14px. Not a link.
 - **About / Cálculos sections:** No card chrome. Gold/20 top rule on the section. Inner measure as in Layout.
 
@@ -211,7 +213,7 @@ Paper bar, 4rem, 1px gold/20 on the bottom, `z-50`. Inner row is `max-w-[72rem]`
 
 Brand link is the compact **color** Q torus crop (32px, 40px at `md`) plus Bebas `QSP` in **ink**. Accessible name: “QSP Quantum Institute”. Not `qsp-white`, not gold DM Sans, not a typeset wordmark.
 
-Only item: **Inicio**. Ink, 16px / 500. Current route: 2px gold underline. Hover on other states: gold underline. Not a gold pill. HIOXX is not a nav mark.
+Only item: **Inicio**. Ink, 16px / 500. Current route: 1px gold hairline. Hover on other states: 1px gold hairline. Not a 2px gold bar and not a gold pill. HIOXX is not a nav mark.
 
 Focus on brand and Inicio: gold 2px outline, 2px offset.
 
@@ -235,9 +237,9 @@ Master mark: `src/assets/logos/qsp-color.png` (metal-gold / navy Q torus, flower
 - **Do** keep paper as the page, header, loader, and iframe ground.
 - **Do** use the color lockup as the hero object and a torus crop + ink Bebas `QSP` in chrome.
 - **Do** split the desktop hero (lockup left, offer + capsule right) and stack lockup → offer → CTA on small screens.
-- **Do** feature Pitagórico as a `--radius-plate` well with gold hairline; keep other cálculos as muted forthcoming rows.
+- **Do** feature Pitagórico as a white `--radius-plate` well with a 1px gold hairline; keep other cálculos as muted forthcoming rows.
 - **Do** set kickers in Bebas with a 2px red rule on the left.
-- **Do** put ink labels on gold capsules; use gold for hairlines and focus, not for 16px text on cream.
+- **Do** put ink labels on the gold `Abrir HIOXX` capsule; use gold only for that fill, 1px hairlines, and focus — not for plate fills or 16px text on cream.
 - **Do** keep Source Sans 3 + self-hosted Bebas. Keep Inicio-only nav and skip-link geometry (`top: 4.5rem`).
 
 ### Don't:
@@ -248,5 +250,5 @@ Master mark: `src/assets/logos/qsp-color.png` (metal-gold / navy Q torus, flower
 - **Don't** center an empty hero with a typeset institute name.
 - **Don't** lay out three equal calculation cards or a gold **Inicio** pill.
 - **Don't** put HIOXX as a peer house mark in the nav or invent an HIOXX logotype.
-- **Don't** use glass (`bg-white/60 backdrop-blur`), particles, Renderforest Q video, or 4px SaaS-card corners.
+- **Don't** fill plates with gold, use glass (`bg-white/60 backdrop-blur`), particles, Renderforest Q video, or 4px SaaS-card corners.
 - **Don't** add founder portraits, fake contact, or invented HIOXX results as marketing.

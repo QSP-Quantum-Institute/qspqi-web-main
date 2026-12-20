@@ -44,7 +44,7 @@ export function ServicesSection() {
         {featured?.href ? (
           <Link
             to={featured.href}
-            className="block rounded-plate border border-gold/20 px-8 py-10 transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="block rounded-plate border border-gold/20 bg-plate px-8 py-10 text-ink transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             <h3 className="text-xl font-semibold leading-snug text-ink md:text-2xl">
               {featured.title}

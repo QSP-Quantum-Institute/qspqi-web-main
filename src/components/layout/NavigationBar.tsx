@@ -27,8 +27,8 @@ export function NavigationBar() {
             className={cn(
               "inline-flex min-h-12 shrink-0 items-center px-1 text-base font-medium text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
               isHome
-                ? "border-b-2 border-gold"
-                : "border-b-2 border-transparent hover:border-gold"
+                ? "border-b border-gold"
+                : "border-b border-transparent hover:border-gold"
             )}
           >
             Inicio
