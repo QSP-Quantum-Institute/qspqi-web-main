@@ -7,7 +7,7 @@ import {
 
 export function LandingPage() {
   return (
-    <div className="min-h-dvh bg-dark text-paper">
+    <div className="bg-paper text-ink">
       <HeroSection
         subtitle="Cálculo e interpretación para personas, marcas y procesos de coaching."
         ctaHref={AppRoutes.HIOXX}
