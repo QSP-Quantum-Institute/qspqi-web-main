@@ -4,11 +4,13 @@ interface AboutSectionProps {
 
 export function AboutSection({ content }: AboutSectionProps) {
   return (
-    <section className="border-t border-gold/20 bg-white">
-      <div className="mx-auto max-w-3xl space-y-6 px-6 py-16 md:py-24">
-        <h2 className="visually-hidden">El instituto</h2>
+    <section className="border-t border-gold/20 bg-dark">
+      <div className="mx-auto max-w-3xl space-y-6 px-6 py-16 md:py-20">
+        <h2 className="display-font text-2xl text-paper md:text-3xl">
+          El instituto
+        </h2>
         {content.map((paragraph) => (
-          <p key={paragraph} className="text-lg leading-relaxed text-dark/80">
+          <p key={paragraph} className="text-base leading-relaxed text-paper/85 md:text-lg">
             {paragraph}
           </p>
         ))}

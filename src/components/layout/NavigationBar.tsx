@@ -1,50 +1,38 @@
 import { Link, useLocation } from "react-router-dom";
 import { AppRoutes } from "../../common/enums";
+import { QspLockup } from "../brand";
 import { cn } from "../../utils";
-
-const navigationItems = [
-  { path: AppRoutes.HOME, label: "Inicio" },
-  { path: AppRoutes.HIOXX, label: "HIOXX" },
-] as const;
 
 export function NavigationBar() {
   const location = useLocation();
+  const isHome = location.pathname === AppRoutes.HOME;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gold/20">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-gold/20 bg-dark">
       <a href="#contenido" className="skip-link visually-hidden">
         Saltar al contenido
       </a>
       <nav className="container mx-auto px-4" aria-label="Principal">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex h-16 items-center justify-between gap-3">
           <Link
             to={AppRoutes.HOME}
-            className="text-xl font-bold text-gold hover:text-gold-200 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            aria-label="QSP Quantum Institute"
+            className="min-w-0 shrink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            QSP Quantum Institute
+            <QspLockup variant="chrome" />
           </Link>
 
-          <ul role="list" className="flex items-center space-x-1">
-            {navigationItems.map((item) => {
-              const isActive = location.pathname === item.path;
-
-              return (
-                <li key={item.path}>
-                  <Link
-                    to={item.path}
-                    className={cn(
-                      "inline-flex min-h-12 items-center px-4 rounded-md text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
-                      isActive
-                        ? "bg-gold/20 text-gold border border-gold/30"
-                        : "text-gray-700 hover:text-gold hover:bg-gray-50"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <Link
+            to={AppRoutes.HOME}
+            className={cn(
+              "inline-flex min-h-12 shrink-0 items-center px-3 text-sm font-medium text-paper transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+              isHome
+                ? "border-b-2 border-gold"
+                : "hover:text-gold"
+            )}
+          >
+            Inicio
+          </Link>
         </div>
       </nav>
     </header>

@@ -71,21 +71,21 @@ export function HioxxViewPage() {
   };
 
   return (
-    <div className="relative w-full" style={{ height: "calc(100vh - 4rem)" }}>
+    <div className="relative w-full bg-dark" style={{ height: "calc(100dvh - 4rem)" }}>
       {isLoading && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
-          <p className="text-gray-600">Cargando HIOXX...</p>
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-dark">
+          <p className="text-paper/80">Cargando HIOXX...</p>
         </div>
       )}
 
       {hasError ? (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-dark">
           <div className="p-8 text-center">
             <p className="mb-4 text-red">
               Error al cargar HIOXX. Por favor, verifica que el servicio esté
               ejecutándose.
             </p>
-            <p className="text-sm text-gray-500">URL: {hioxxUrl || "no configurada"}</p>
+            <p className="text-sm text-paper/70">URL: {hioxxUrl || "no configurada"}</p>
           </div>
         </div>
       ) : (
