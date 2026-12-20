@@ -17,7 +17,7 @@ export function AppLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-dvh bg-dark text-paper">
+    <div className="min-h-dvh bg-paper text-ink">
       <NavigationBar />
       <div className="h-16" />
       <main id="contenido">

@@ -4,11 +4,13 @@ import { mintHioxxJwt } from "../../iframe/jwt";
 import { HIOXX_IFRAME_READY, HIOXX_IFRAME_TOKEN } from "../../iframe/protocol";
 
 const TOKEN_REFRESH_MS = 120_000;
+const READY_TIMEOUT_MS = 10_000;
 
 export function HioxxViewPage() {
   const { hioxxUrl, secret } = getPortalIframeConfig();
   const iframeOrigin = originFromUrl(hioxxUrl);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const readyRef = useRef(false);
   const [isLoading, setIsLoading] = useState(Boolean(hioxxUrl));
   const [hasError, setHasError] = useState(!hioxxUrl || !secret || !iframeOrigin);
 
@@ -29,6 +31,8 @@ export function HioxxViewPage() {
       return;
     }
 
+    readyRef.current = false;
+
     function onMessage(event: MessageEvent): void {
       if (event.origin !== iframeOrigin) {
         return;
@@ -40,6 +44,9 @@ export function HioxxViewPage() {
       ) {
         return;
       }
+      readyRef.current = true;
+      setIsLoading(false);
+      setHasError(false);
       void postToken();
     }
 
@@ -48,20 +55,21 @@ export function HioxxViewPage() {
       void postToken();
     }, TOKEN_REFRESH_MS);
 
-    const loadFallback = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
+    const readyTimeout = window.setTimeout(() => {
+      if (!readyRef.current) {
+        setIsLoading(false);
+        setHasError(true);
+      }
+    }, READY_TIMEOUT_MS);
 
     return () => {
       window.removeEventListener("message", onMessage);
       window.clearInterval(refresh);
-      window.clearTimeout(loadFallback);
+      window.clearTimeout(readyTimeout);
     };
   }, [iframeOrigin, postToken]);
 
   const handleLoad = () => {
-    setIsLoading(false);
-    setHasError(false);
     void postToken();
   };
 
@@ -71,28 +79,28 @@ export function HioxxViewPage() {
   };
 
   return (
-    <div className="relative w-full bg-dark" style={{ height: "calc(100dvh - 4rem)" }}>
+    <div className="relative w-full bg-paper" style={{ height: "calc(100dvh - 4rem)" }}>
       {isLoading && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-dark">
-          <p className="text-paper/80">Cargando HIOXX...</p>
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-paper">
+          <p className="text-ink/80">Cargando HIOXX...</p>
         </div>
       )}
 
       {hasError ? (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-dark">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-paper">
           <div className="p-8 text-center">
             <p className="mb-4 text-red">
               Error al cargar HIOXX. Por favor, verifica que el servicio esté
               ejecutándose.
             </p>
-            <p className="text-sm text-paper/70">URL: {hioxxUrl || "no configurada"}</p>
+            <p className="text-sm text-ink/80">URL: {hioxxUrl || "no configurada"}</p>
           </div>
         </div>
       ) : (
         <iframe
           ref={iframeRef}
           src={hioxxUrl}
-          className="h-full w-full border-0"
+          className="h-full w-full border-0 bg-paper"
           title="Calculadora HIOXX"
           onLoad={handleLoad}
           onError={handleError}
