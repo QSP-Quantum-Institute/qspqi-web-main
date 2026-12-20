@@ -3,7 +3,7 @@
  * (`src/assets/logos/qsp-color.png`). Duplicada a propósito respecto a HIOXX.
  *
  * Roles in the shipped paper UI (see docs/DESIGN.md):
- * - paper: page, header, iframe, and loader ground
+ * - paper: white page, header, iframe, and loader ground (`#ffffff`)
  * - plate: white nested wells (featured cálculo); ink for reading
  * - ink: body, chrome word `QSP`, CTA label
  * - gold: metal — primary capsule fill, 1px hairlines, focus. Not plates, not 16px text.
@@ -49,7 +49,7 @@ export const COLORS = {
     400: "#004820",
   },
   paper: {
-    DEFAULT: "#f2efe6",
+    DEFAULT: "#ffffff",
   },
   plate: {
     DEFAULT: "#ffffff",
