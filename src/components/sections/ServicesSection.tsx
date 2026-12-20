@@ -1,111 +1,88 @@
-import { motion } from "framer-motion";
-import type { SectionProps, ServiceItem } from "../../common/types/sections";
-import { Atom, Brain, Cpu, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
+import { AppRoutes } from "../../common/enums";
+import type { SectionProps } from "../../common/types/sections";
 
-interface ServicesSectionProps extends SectionProps {
-  title?: string;
-  services?: ServiceItem[];
+interface ServiceCard {
+  id: string;
+  title: string;
+  status: "disponible" | "próximamente";
+  href?: string;
 }
 
-const defaultServices: ServiceItem[] = [
+const instituteServices: ServiceCard[] = [
   {
-    id: "1",
-    title: "Quantum Research",
-    description:
-      "Cutting-edge research in quantum computing and quantum information theory.",
+    id: "pitagorico",
+    title: "Cálculo Pitagórico",
+    status: "disponible",
+    href: AppRoutes.HIOXX,
   },
   {
-    id: "2",
-    title: "Education & Training",
-    description:
-      "Comprehensive courses and workshops for quantum computing enthusiasts.",
+    id: "estudio-cuantico",
+    title: "Estudio Cuántico",
+    status: "próximamente",
   },
   {
-    id: "3",
-    title: "Consulting Services",
-    description:
-      "Expert consulting for businesses looking to integrate quantum solutions.",
-  },
-  {
-    id: "4",
-    title: "Innovation Lab",
-    description:
-      "State-of-the-art facilities for quantum experiments and development.",
+    id: "hebreo-caldeo",
+    title: "Hebreo y Caldeo",
+    status: "próximamente",
   },
 ];
+
+interface ServicesSectionProps extends SectionProps {
+  services?: ServiceCard[];
+}
 
 export function ServicesSection({
   id = "services",
   className = "",
-  title = "Our Services",
-  services = defaultServices,
+  services = instituteServices,
 }: ServicesSectionProps) {
-  const icons = [Atom, Brain, Cpu, Zap];
-
   return (
     <section
       id={id}
-      className={`py-32 bg-white ${className}`}
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(244,232,193,0.15) 50%, rgba(230,242,255,0.15) 100%)",
-      }}
+      aria-label="Cálculos"
+      className={`border-t border-gold/20 bg-white ${className}`}
     >
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-20"
-          >
-            <h2
-              className="text-4xl md:text-6xl font-light text-dark/80 mb-6"
-              style={{
-                fontFamily: "Inter, Poppins, sans-serif",
-                letterSpacing: "0.05em",
-              }}
-            >
-              {title}
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {services.map((service, index) => {
-              const Icon = icons[index % icons.length];
-              return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="text-center"
-                >
-                  <div className="mb-6 flex justify-center">
-                    <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center">
-                      <Icon className="w-8 h-8 text-gold/70" />
-                    </div>
-                  </div>
-                  <h3
-                    className="text-xl md:text-2xl font-light text-dark/80 mb-4"
-                    style={{ letterSpacing: "0.02em" }}
-                  >
-                    {service.title}
-                  </h3>
-                  <p
-                    className="text-base md:text-lg text-gray-600 leading-relaxed"
-                    style={{ letterSpacing: "0.01em" }}
-                  >
-                    {service.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
+      <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
+        <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {services.map((service) => (
+            <li key={service.id}>
+              <ServiceEntry service={service} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
+  );
+}
+
+function ServiceEntry({ service }: { service: ServiceCard }) {
+  const body = (
+    <>
+      <h2 className="display-font text-xl leading-snug text-dark md:min-h-[3.25rem] md:text-2xl">
+        {service.title}
+      </h2>
+      <p className="mt-auto pt-2 text-sm tracking-wide text-dark/70">
+        {service.status}
+      </p>
+    </>
+  );
+
+  const frame =
+    "flex h-full min-h-11 flex-col border px-5 py-6 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+
+  if (service.href) {
+    return (
+      <Link
+        to={service.href}
+        className={`${frame} border-gold text-dark hover:bg-gold/10`}
+      >
+        {body}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={`${frame} border-dark/15 text-dark/70`}>{body}</div>
   );
 }
