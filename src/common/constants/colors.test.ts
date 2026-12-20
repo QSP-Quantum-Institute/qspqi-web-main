@@ -28,15 +28,19 @@ describe("QSP lockup tokens", () => {
     expect(COLORS.red.DEFAULT).toBe("#e02020");
     expect(COLORS.green.DEFAULT).toBe("#009040");
     expect(COLORS.paper.DEFAULT).toBe("#f2efe6");
+    expect(COLORS.plate.DEFAULT).toBe("#ffffff");
   });
 
   it("does not expose lightBlue as a brand wash", () => {
     expect("lightBlue" in COLORS).toBe(false);
   });
 
-  it("keeps ink readable on paper and on gold metal", () => {
+  it("keeps ink readable on paper, on white plates, and on gold metal", () => {
     expect(
       contrastRatio(COLORS.ink.DEFAULT, COLORS.paper.DEFAULT)
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrastRatio(COLORS.ink.DEFAULT, COLORS.plate.DEFAULT)
     ).toBeGreaterThanOrEqual(4.5);
     expect(
       contrastRatio(COLORS.ink.DEFAULT, COLORS.gold.DEFAULT)

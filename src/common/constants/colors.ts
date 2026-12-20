@@ -4,8 +4,9 @@
  *
  * Roles in the shipped paper UI (see docs/DESIGN.md):
  * - paper: page, header, iframe, and loader ground
+ * - plate: white nested wells (featured cálculo); ink for reading
  * - ink: body, chrome word `QSP`, CTA label
- * - gold: metal — capsule fill, hairline, focus (not 16px text on paper)
+ * - gold: metal — primary capsule fill, 1px hairlines, focus. Not plates, not 16px text.
  * - gold.300: bronze hover on the capsule
  * - dark: ink-adjacent only; never a page fill
  * - red: lockup bar; 2px kicker punctuation
@@ -49,6 +50,9 @@ export const COLORS = {
   },
   paper: {
     DEFAULT: "#f2efe6",
+  },
+  plate: {
+    DEFAULT: "#ffffff",
   },
 } as const;
 

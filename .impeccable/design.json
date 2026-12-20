@@ -10,6 +10,12 @@
         "canonical": "#f2efe6",
         "tonalRamp": ["#2a271c", "#4a4538", "#6e6756", "#948c78", "#b8b09a", "#d4cfc0", "#e8e4d8", "#f2efe6"]
       },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#f2efe6", "#f7f5ef", "#faf8f3", "#fcfbf8", "#ffffff"]
+      },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
@@ -99,17 +105,17 @@
       "name": "Navigation Bar",
       "kind": "nav",
       "refersTo": "nav-bar",
-      "description": "Paper 4rem bar. Color Q torus + ink Bebas QSP. Inicio with a gold underline when current.",
+      "description": "Paper 4rem bar. Color Q torus + ink Bebas QSP. Inicio with a 1px gold hairline when current.",
       "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><span class=\"ds-nav-torus\" aria-hidden=\"true\"></span><span class=\"ds-nav-word\">QSP</span></a><a class=\"ds-nav-item ds-nav-item-current\" href=\"#\">Inicio</a></header>",
-      "css": ".ds-nav { display: flex; height: 4rem; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0 1.5rem; background: var(--color-paper, #f2efe6); border-bottom: 1px solid color-mix(in srgb, var(--color-gold, #d4b924) 20%, transparent); color: var(--color-ink, #182038); } .ds-nav-brand { display: inline-flex; min-width: 0; align-items: center; gap: 0.5rem; text-decoration: none; color: inherit; } .ds-nav-torus { width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--color-gold, #d4b924); background: var(--color-paper, #f2efe6); } .ds-nav-word { font-family: Bebas, Impact, sans-serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; color: var(--color-ink, #182038); } .ds-nav-item { display: inline-flex; min-height: 3rem; align-items: center; padding: 0 0.25rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; color: var(--color-ink, #182038); text-decoration: none; border-bottom: 2px solid transparent; } .ds-nav-item-current, .ds-nav-item:hover { border-bottom-color: var(--color-gold, #d4b924); } .ds-nav-brand:focus-visible, .ds-nav-item:focus-visible { outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; }"
+      "css": ".ds-nav { display: flex; height: 4rem; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0 1.5rem; background: var(--color-paper, #f2efe6); border-bottom: 1px solid color-mix(in srgb, var(--color-gold, #d4b924) 20%, transparent); color: var(--color-ink, #182038); } .ds-nav-brand { display: inline-flex; min-width: 0; align-items: center; gap: 0.5rem; text-decoration: none; color: inherit; } .ds-nav-torus { width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--color-gold, #d4b924); background: var(--color-paper, #f2efe6); } .ds-nav-word { font-family: Bebas, Impact, sans-serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; color: var(--color-ink, #182038); } .ds-nav-item { display: inline-flex; min-height: 3rem; align-items: center; padding: 0 0.25rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; color: var(--color-ink, #182038); text-decoration: none; border-bottom: 1px solid transparent; } .ds-nav-item-current, .ds-nav-item:hover { border-bottom-color: var(--color-gold, #d4b924); } .ds-nav-brand:focus-visible, .ds-nav-item:focus-visible { outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; }"
     },
     {
       "name": "Featured Pitagórico Plate",
       "kind": "card",
       "refersTo": "featured-plate",
-      "description": "The only live calculation. Round plate, gold hairline, whole surface is a link.",
+      "description": "The only live calculation. Round white plate, 1px gold hairline, ink type, whole surface is a link.",
       "html": "<a class=\"ds-plate\" href=\"#\"><span class=\"ds-plate-title\">Cálculo Pitagórico</span><span class=\"ds-plate-status\">disponible</span></a>",
-      "css": ".ds-plate { display: block; border-radius: 1.5rem; border: 1px solid color-mix(in srgb, var(--color-gold, #d4b924) 20%, transparent); background: var(--color-paper, #f2efe6); padding: 2.5rem 2rem; text-decoration: none; color: var(--color-ink, #182038); transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-plate:hover { border-color: var(--color-gold, #d4b924); } .ds-plate:focus-visible { outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; } .ds-plate-title { display: block; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; line-height: 1.375; } .ds-plate-status { display: block; margin-top: 0.75rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.025em; color: color-mix(in srgb, var(--color-ink, #182038) 80%, transparent); }"
+      "css": ".ds-plate { display: block; border-radius: 1.5rem; border: 1px solid color-mix(in srgb, var(--color-gold, #d4b924) 20%, transparent); background: var(--color-plate, #ffffff); padding: 2.5rem 2rem; text-decoration: none; color: var(--color-ink, #182038); transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-plate:hover { border-color: var(--color-gold, #d4b924); } .ds-plate:focus-visible { outline: 2px solid var(--color-gold, #d4b924); outline-offset: 2px; } .ds-plate-title { display: block; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; line-height: 1.375; } .ds-plate-status { display: block; margin-top: 0.75rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.025em; color: color-mix(in srgb, var(--color-ink, #182038) 80%, transparent); }"
     },
     {
       "name": "Forthcoming Row",
@@ -138,10 +144,10 @@
   ],
   "narrative": {
     "northStar": "The Coaching Desk",
-    "overview": "This portal is daylight stationery, not a night institute. The visitor scene is a coaching desk: cream paper, ink writing, and the real QSP color lockup sitting on the sheet as an object. Gold is metal on that paper — a capsule, a hairline, a focus ring — not a sky and not a wash.\n\nIdentity lives in structure. The color PNG is the H1. Desktop hero splits: lockup left, offer and capsule CTA right, vertically centered to the mark. Cálculo Pitagórico is the only live module, so it gets a round plate; Estudio Cuántico and Hebreo y Caldeo recede as quiet forthcoming rows. Nested surfaces stay paper with a gold hairline, never glass and never a 135° white–gold–blue gradient.\n\nThis file records the shipped paper UI on main (PR #7). Dark-institute Wave 1 chrome (white Q on ink, gold Inicio pill, full-dark shell) is anti-reference. Cormorant Garamond and DM Sans are not current faces.",
+    "overview": "This portal is daylight stationery, not a night institute. The visitor scene is a coaching desk: cream paper, ink writing, and the real QSP color lockup sitting on the sheet as an object. Gold is scarce metal on that paper — the Abrir HIOXX capsule, 1px hairlines, a focus ring — not a sky, not a wash, and not a second fill on every surface.\n\nIdentity lives in structure. The color PNG is the H1. Desktop hero splits: lockup left, offer and capsule CTA right, vertically centered to the mark. Cálculo Pitagórico is the only live module, so it gets a round white plate; Estudio Cuántico and Hebreo y Caldeo recede as quiet forthcoming rows. Nested plates are white with a gold hairline, never gold-filled, never glass, and never a 135° white–gold–blue gradient.\n\nThis file records the shipped paper UI on main (paper-layout plus the less-gold contrast pass). Dark-institute Wave 1 chrome (white Q on ink, gold Inicio pill, full-dark shell) is anti-reference. Cormorant Garamond and DM Sans are not current faces.",
     "keyCharacteristics": [
-      "Page, header, and iframe shell sit on paper; type and the chrome word QSP sit in ink.",
-      "Gold is metal: primary capsule, gold/20 hairlines, 2px gold focus. Not 16px gold text on cream.",
+      "Page, header, and iframe shell sit on paper; nested plates sit on white; type and the chrome word QSP sit in ink.",
+      "Gold is scarce metal: primary capsule fill, 1px gold/20 hairlines, 2px gold focus. Not plate fills, not 16px gold text on cream, not a 2px Inicio bar.",
       "The color lockup (qsp-color.png) is the hero object. Cream shows through the flower-of-life. Do not restype “QSP Quantum Institute” at hero scale.",
       "Split hero on desktop; lockup → offer → CTA on small screens. Not a centered void.",
       "Pitagórico is a featured --radius-plate well. Other cálculos are muted rows, not a three-card grid.",
@@ -156,7 +162,7 @@
       },
       {
         "name": "The Gold-as-Metal Rule",
-        "body": "Gold fills a capsule or draws a hairline. It does not color 16px nav or body text on cream (that pairing is ~2:1). Ink on gold is the readable metal stack; tests require ≥4.5:1.",
+        "body": "Gold fills the primary capsule or draws a 1px hairline or focus ring. It does not fill plates, color 16px nav, or color body text on cream (that pairing is ~2:1). Ink on gold is the readable metal stack; tests require ≥4.5:1.",
         "section": "colors"
       },
       {
@@ -180,8 +186,8 @@
         "section": "layout"
       },
       {
-        "name": "The Paper-on-Paper Rule",
-        "body": "Nested surfaces are the same cream plus hairline and --radius-plate. Do not invent a second cream, a glass stack, or a sky wash.",
+        "name": "The White-Plate Rule",
+        "body": "Nested wells are white (or lighter cream) plus a 1px gold hairline and --radius-plate. Paper stays the page. Do not fill those wells with gold, do not use bg-white/60 backdrop-blur glass, and do not restore a sky wash.",
         "section": "elevation"
       },
       {
@@ -194,9 +200,9 @@
       "Do keep paper as the page, header, loader, and iframe ground.",
       "Do use the color lockup as the hero object and a torus crop + ink Bebas QSP in chrome.",
       "Do split the desktop hero (lockup left, offer + capsule right) and stack lockup → offer → CTA on small screens.",
-      "Do feature Pitagórico as a --radius-plate well with gold hairline; keep other cálculos as muted forthcoming rows.",
+      "Do feature Pitagórico as a white --radius-plate well with a 1px gold hairline; keep other cálculos as muted forthcoming rows.",
       "Do set kickers in Bebas with a 2px red rule on the left.",
-      "Do put ink labels on gold capsules; use gold for hairlines and focus, not for 16px text on cream.",
+      "Do put ink labels on the gold Abrir HIOXX capsule; use gold only for that fill, 1px hairlines, and focus — not for plate fills or 16px text on cream.",
       "Do keep Source Sans 3 + self-hosted Bebas. Keep Inicio-only nav and skip-link geometry (top: 4.5rem)."
     ],
     "donts": [
@@ -206,7 +212,7 @@
       "Don't center an empty hero with a typeset institute name.",
       "Don't lay out three equal calculation cards or a gold Inicio pill.",
       "Don't put HIOXX as a peer house mark in the nav or invent an HIOXX logotype.",
-      "Don't use glass (bg-white/60 backdrop-blur), particles, Renderforest Q video, or 4px SaaS-card corners.",
+      "Don't fill plates with gold, use glass (bg-white/60 backdrop-blur), particles, Renderforest Q video, or 4px SaaS-card corners.",
       "Don't add founder portraits, fake contact, or invented HIOXX results as marketing."
     ]
   }
