@@ -45,7 +45,11 @@ jobs:
           fi
           npm run build
       - name: SPA fallback for GitHub Pages
-        run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+        run: |
+          cp dist/index.html dist/404.html
+          mkdir -p dist/hioxx
+          cp dist/index.html dist/hioxx/index.html
+          touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
