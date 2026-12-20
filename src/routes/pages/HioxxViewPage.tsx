@@ -1,70 +1,39 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { useState } from "react";
 
-const HIOXX_URL = import.meta.env.VITE_HIOXX_URL;
+const HIOXX_URL = import.meta.env.VITE_HIOXX_URL as string | undefined;
 
 export function HioxxViewPage() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleLoad = () => {
-    setIsLoading(false);
-    setHasError(false);
-  };
-
-  const handleError = () => {
-    setIsLoading(false);
-    setHasError(true);
-  };
+  const [isLoading, setIsLoading] = useState(Boolean(HIOXX_URL));
+  const [hasError, setHasError] = useState(!HIOXX_URL);
 
   return (
     <div className="relative w-full" style={{ height: "calc(100vh - 4rem)" }}>
       {isLoading && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="absolute inset-0 flex items-center justify-center bg-white z-10"
-        >
-          <div className="text-center">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-              className="inline-block"
-            >
-              <Loader2 className="w-12 h-12 text-gold" />
-            </motion.div>
-            <p className="mt-4 text-gray-600">Cargando HIOXX...</p>
-          </div>
-        </motion.div>
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
+          <p className="text-gray-600">Cargando HIOXX...</p>
+        </div>
       )}
 
       {hasError ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-white z-10">
-          <div className="text-center p-8">
-            <p className="text-red-200 mb-4">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
+          <div className="p-8 text-center">
+            <p className="mb-4 text-red">
               Error al cargar HIOXX. Por favor, verifica que el servicio esté
               ejecutándose.
             </p>
-            <p className="text-sm text-gray-500">URL: {HIOXX_URL}</p>
+            <p className="text-sm text-gray-500">URL: {HIOXX_URL ?? "no configurada"}</p>
           </div>
         </div>
       ) : (
         <iframe
           src={HIOXX_URL}
-          className="w-full h-full border-0"
-          title="HIOXX Application"
-          onLoad={handleLoad}
-          onError={handleError}
+          className="h-full w-full border-0"
+          title="Calculadora HIOXX"
+          onLoad={() => setIsLoading(false)}
+          onError={() => {
+            setIsLoading(false);
+            setHasError(true);
+          }}
           allow="fullscreen"
         />
       )}
